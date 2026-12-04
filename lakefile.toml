@@ -1,0 +1,11 @@
+name = "csv_framework"
+version = "0.3.2"
+defaultTargets = ["CSVFramework_V32d"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.16.0"
+
+[[lean_lib]]
+name = "CSVFramework_V32d"
