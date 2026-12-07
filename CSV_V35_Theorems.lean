@@ -100,48 +100,17 @@ lemma denom_eff_ne_zero (α β Ω : ℝ) : denom_eff α β Ω ≠ 0 := by
   have hre := congr_arg Complex.re h
   simp [denom_eff] at hre
 
-private lemma I_pow_three : Complex.I ^ 3 = -Complex.I := by
-  calc Complex.I ^ 3 = Complex.I ^ 2 * Complex.I := by ring
-    _ = -1 * Complex.I := by rw [Complex.I_sq]
-    _ = -Complex.I := by ring
-
-private lemma I_pow_four : Complex.I ^ 4 = 1 := by
-  calc Complex.I ^ 4 = (Complex.I ^ 2) ^ 2 := by ring
-    _ = (-1) ^ 2 := by rw [Complex.I_sq]
-    _ = 1 := by ring
-
-private lemma I_pow_five : Complex.I ^ 5 = Complex.I := by
-  calc Complex.I ^ 5 = Complex.I ^ 4 * Complex.I := by ring
-    _ = 1 * Complex.I := by rw [I_pow_four]
-    _ = Complex.I := by ring
-
-private lemma I_pow_six : Complex.I ^ 6 = -1 := by
-  calc Complex.I ^ 6 = Complex.I ^ 4 * Complex.I ^ 2 := by ring
-    _ = 1 * (-1) := by rw [I_pow_four, Complex.I_sq]
-    _ = -1 := by ring
-
-private lemma I_pow_seven : Complex.I ^ 7 = -Complex.I := by
-  calc Complex.I ^ 7 = Complex.I ^ 4 * Complex.I ^ 3 := by ring
-    _ = 1 * (-Complex.I) := by rw [I_pow_four, I_pow_three]
-    _ = -Complex.I := by ring
-
-private lemma I_pow_eight : Complex.I ^ 8 = 1 := by
-  calc Complex.I ^ 8 = (Complex.I ^ 4) ^ 2 := by ring
-    _ = 1 ^ 2 := by rw [I_pow_four]
-    _ = 1 := by ring
-
 theorem gate2_2x2_det_order_g (α β Ω : ℝ) (hα : 0 < α) :
     (((4 / 3 : ℝ) : ℂ) + ((16 / 3 : ℝ) : ℂ) * R_maxwell Ω - 2 * x_perp_c α β Ω) *
       ((α : ℂ) + Complex.I * (β : ℂ) * (Ω : ℂ) * R_maxwell Ω) -
       ((4 / 3 : ℝ) : ℂ) * Complex.I * (β : ℂ) * (Ω : ℂ) * (R_maxwell Ω) ^ 2 = 0 := by
   have h1 := denom1_ne_zero Ω
   have h2 := denom2_ne_zero α β Ω hα
+  rw [sub_eq_zero]
   dsimp only [R_maxwell, x_perp_c]
+  push_cast
   field_simp [h1, h2]
   dsimp only [denom1, denom2]
-  push_cast
-  ring_nf
-  simp [Complex.I_sq, Complex.I_mul_I, I_pow_three, I_pow_four, I_pow_five, I_pow_six, I_pow_seven, I_pow_eight]
   ring
 
 theorem gate2_knee_renormalization (α β Ω : ℝ) (hα : 0 < α) :
@@ -152,12 +121,11 @@ theorem gate2_knee_renormalization (α β Ω : ℝ) (hα : 0 < α) :
   have h3 := denom_eff_ne_zero α β Ω
   have hαc : (α : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hα.ne'
   dsimp only [x_par_c, x_perp_c, R_maxwell]
+  push_cast
   field_simp [h1, h2, h3]
   dsimp only [denom1, denom2, denom_eff]
   push_cast
   field_simp [hαc]
-  ring_nf
-  simp [Complex.I_sq, Complex.I_mul_I, I_pow_three, I_pow_four, I_pow_five, I_pow_six, I_pow_seven, I_pow_eight]
   ring
 
 theorem gate2_screened_knee_ratio :
