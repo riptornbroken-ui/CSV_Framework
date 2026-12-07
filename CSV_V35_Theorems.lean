@@ -110,6 +110,8 @@ theorem gate2_2x2_det_order_g (α β Ω : ℝ) (hα : 0 < α) :
   field_simp [h1, h2]
   dsimp only [denom1, denom2]
   push_cast
+  ring_nf
+  simp [Complex.I_sq]
   ring
 
 theorem gate2_knee_renormalization (α β Ω : ℝ) (hα : 0 < α) :
@@ -124,6 +126,8 @@ theorem gate2_knee_renormalization (α β Ω : ℝ) (hα : 0 < α) :
   dsimp only [denom1, denom2, denom_eff]
   push_cast
   field_simp [hαc]
+  ring_nf
+  simp [Complex.I_sq]
   ring
 
 theorem gate2_screened_knee_ratio :
@@ -142,6 +146,7 @@ theorem gate2_x_perp_re_im (α β Ω : ℝ) (hα : 0 < α) :
         ((2 / 3 : ℝ) : ℂ) * Complex.I * (Ω : ℂ) * (β : ℂ) := by
     dsimp only [x_perp_c, R_maxwell]
     field_simp [h1, h2]
+    ring_nf
   have hmul :
       denom1 Ω * denom2 α β Ω * x_perp_c α β Ω =
       denom1 Ω * denom2 α β Ω *
@@ -246,9 +251,9 @@ theorem second_law_entropy_prod_nonneg (Pi_sq η_eff T : ℝ)
 theorem beta2_rta_over_grad14 (ε : ℝ) (hε : 0 < ε) :
     (15 / (8 * ε)) / (9 / (4 * ε)) = 5 / 6 := by
   field_simp [hε.ne']
-  norm_num
+  ring
 
-theorem kss_screened_density_cancel (ε T K_c : ℝ) (hε : 0 < ε) (hT : 0 < T) :
+theorem kss_screened_density_cancel (ε T K_c : ℝ) (hε : 0 < ε) (_hT : 0 < T) :
     ((4 / 15 : ℝ) * ε * K_c) / ((4 / 3 : ℝ) * ε / T) = (1 / 5 : ℝ) * T * K_c := by
   field_simp [hε.ne', hT.ne']
   ring
@@ -304,12 +309,14 @@ theorem matthiessen_le_piecewise (κ_G chi_c ρ c K_c : ℝ)
     have h2 : κ_G * (1 / κ_G + 1 / (chi_c * ρ * c ^ 2 * K_c)) =
         1 + κ_G / (chi_c * ρ * c ^ 2 * K_c) := by
       field_simp [hκ.ne', hscr.ne']
+      ring
     linarith
   · rw [div_le_iff₀ hsum]
     have h1 : 0 < chi_c * ρ * c ^ 2 * K_c / κ_G := by positivity
     have h2 : (chi_c * ρ * c ^ 2 * K_c) * (1 / κ_G + 1 / (chi_c * ρ * c ^ 2 * K_c)) =
         chi_c * ρ * c ^ 2 * K_c / κ_G + 1 := by
       field_simp [hκ.ne', hscr.ne']
+      ring
     linarith
 
 theorem matthiessen_at_crossover (κ_G chi_c c K_c : ℝ)
