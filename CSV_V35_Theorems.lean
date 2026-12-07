@@ -100,6 +100,36 @@ lemma denom_eff_ne_zero (α β Ω : ℝ) : denom_eff α β Ω ≠ 0 := by
   have hre := congr_arg Complex.re h
   simp [denom_eff] at hre
 
+private lemma I_pow_three : Complex.I ^ 3 = -Complex.I := by
+  calc Complex.I ^ 3 = Complex.I ^ 2 * Complex.I := by ring
+    _ = -1 * Complex.I := by rw [Complex.I_sq]
+    _ = -Complex.I := by ring
+
+private lemma I_pow_four : Complex.I ^ 4 = 1 := by
+  calc Complex.I ^ 4 = (Complex.I ^ 2) ^ 2 := by ring
+    _ = (-1) ^ 2 := by rw [Complex.I_sq]
+    _ = 1 := by ring
+
+private lemma I_pow_five : Complex.I ^ 5 = Complex.I := by
+  calc Complex.I ^ 5 = Complex.I ^ 4 * Complex.I := by ring
+    _ = 1 * Complex.I := by rw [I_pow_four]
+    _ = Complex.I := by ring
+
+private lemma I_pow_six : Complex.I ^ 6 = -1 := by
+  calc Complex.I ^ 6 = Complex.I ^ 4 * Complex.I ^ 2 := by ring
+    _ = 1 * (-1) := by rw [I_pow_four, Complex.I_sq]
+    _ = -1 := by ring
+
+private lemma I_pow_seven : Complex.I ^ 7 = -Complex.I := by
+  calc Complex.I ^ 7 = Complex.I ^ 4 * Complex.I ^ 3 := by ring
+    _ = 1 * (-Complex.I) := by rw [I_pow_four, I_pow_three]
+    _ = -Complex.I := by ring
+
+private lemma I_pow_eight : Complex.I ^ 8 = 1 := by
+  calc Complex.I ^ 8 = (Complex.I ^ 4) ^ 2 := by ring
+    _ = 1 ^ 2 := by rw [I_pow_four]
+    _ = 1 := by ring
+
 theorem gate2_2x2_det_order_g (α β Ω : ℝ) (hα : 0 < α) :
     (((4 / 3 : ℝ) : ℂ) + ((16 / 3 : ℝ) : ℂ) * R_maxwell Ω - 2 * x_perp_c α β Ω) *
       ((α : ℂ) + Complex.I * (β : ℂ) * (Ω : ℂ) * R_maxwell Ω) -
@@ -111,7 +141,7 @@ theorem gate2_2x2_det_order_g (α β Ω : ℝ) (hα : 0 < α) :
   dsimp only [denom1, denom2]
   push_cast
   ring_nf
-  simp [Complex.I_sq]
+  simp [Complex.I_sq, Complex.I_mul_I, I_pow_three, I_pow_four, I_pow_five, I_pow_six, I_pow_seven, I_pow_eight]
   ring
 
 theorem gate2_knee_renormalization (α β Ω : ℝ) (hα : 0 < α) :
@@ -127,7 +157,7 @@ theorem gate2_knee_renormalization (α β Ω : ℝ) (hα : 0 < α) :
   push_cast
   field_simp [hαc]
   ring_nf
-  simp [Complex.I_sq]
+  simp [Complex.I_sq, Complex.I_mul_I, I_pow_three, I_pow_four, I_pow_five, I_pow_six, I_pow_seven, I_pow_eight]
   ring
 
 theorem gate2_screened_knee_ratio :
@@ -253,7 +283,7 @@ theorem beta2_rta_over_grad14 (ε : ℝ) (hε : 0 < ε) :
   field_simp [hε.ne']
   ring
 
-theorem kss_screened_density_cancel (ε T K_c : ℝ) (hε : 0 < ε) (_hT : 0 < T) :
+theorem kss_screened_density_cancel (ε T K_c : ℝ) (hε : 0 < ε) (hT : 0 < T) :
     ((4 / 15 : ℝ) * ε * K_c) / ((4 / 3 : ℝ) * ε / T) = (1 / 5 : ℝ) * T * K_c := by
   field_simp [hε.ne', hT.ne']
   ring
