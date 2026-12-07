@@ -1,6 +1,6 @@
 name = "csv_framework"
-version = "0.3.2"
-defaultTargets = ["CSVFramework_V32d"]
+version = "0.3.5"
+defaultTargets = ["CSVFramework_V32d", "CSV_V35_Theorems"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,6 @@ rev = "v4.16.0"
 
 [[lean_lib]]
 name = "CSVFramework_V32d"
+
+[[lean_lib]]
+name = "CSV_V35_Theorems"

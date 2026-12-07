@@ -1,0 +1,42 @@
+name: CSV V3.5 Lean 4 Formal Verification
+
+on:
+  push:
+    paths:
+      - 'CSV_V35_Theorems.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - '.github/workflows/lean4_v35.yml'
+  pull_request:
+    paths:
+      - 'CSV_V35_Theorems.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - '.github/workflows/lean4_v35.yml'
+  workflow_dispatch:
+
+jobs:
+  verify-lean4-v35:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & pinned Lean 4 toolchain
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib prebuilt cache
+        run: |
+          lake update
+          lake exe cache get
+
+      - name: Build & verify CSV_V35_Theorems (zero sorry/axiom gate)
+        run: |
+          lake build CSV_V35_Theorems
+          if grep -E '\bsorry\b|\badmit\b|\baxiom\b' CSV_V35_Theorems.lean; then
+            echo "ERROR: Unproven sorry/admit/axiom detected!"
+            exit 1
+          fi
+          echo "CSV V3.5 Lean 4 formal verification (24 theorems) PASSED cleanly."
